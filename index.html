@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEasy | Premium Store</title>
+  <meta name="description" content="Welcome to ShopEasy - discover premium shoes and luxury watches at the best prices. Experience elite design, glassmorphic styling, and seamless cart operations.">
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts: Outfit and Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="dark-theme">
+  <!-- Dynamic Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <header class="header">
+    <div class="nav-container">
+      <a href="#" class="logo" id="nav-logo">
+        <span class="logo-icon">
+          <i data-lucide="shopping-bag"></i>
+        </span>
+        <span class="logo-text">ShopEasy</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#" class="nav-link active" data-target="home">Home</a>
+        <a href="#products-section" class="nav-link" data-target="products">Products</a>
+        <button class="login-btn" id="open-login-btn">
+          <i data-lucide="user"></i>
+          <span id="user-status-text">Login</span>
+        </button>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Theme Toggle -->
+        <button class="icon-btn" id="theme-toggle" aria-label="Toggle Theme">
+          <i data-lucide="sun" class="sun-icon"></i>
+          <i data-lucide="moon" class="moon-icon"></i>
+        </button>
+        
+        <!-- Cart Trigger -->
+        <button class="cart-trigger" id="cart-trigger" aria-label="Open Cart">
+          <i data-lucide="shopping-cart"></i>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="badge-pill">
+          <span class="pill-dot"></span>
+          <span>Exclusive Collection 2026</span>
+        </div>
+        <h1 class="hero-title">Welcome to <br><span class="gradient-text">Our Store</span></h1>
+        <p class="hero-subtitle">Best Products at Best Prices. Elevate your everyday style with curated premium footwear and elite timepieces engineered for modern living.</p>
+        <div class="hero-actions">
+          <a href="#products-section" class="btn btn-primary">
+            Explore Collection
+            <i data-lucide="arrow-right"></i>
+          </a>
+          <a href="#products-section" class="btn btn-secondary">Learn More</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-glass">
+          <div class="glass-header">
+            <span class="circle red"></span>
+            <span class="circle yellow"></span>
+            <span class="circle green"></span>
+          </div>
+          <div class="glass-body">
+            <div class="glass-stat">
+              <span class="stat-number">24/7</span>
+              <span class="stat-label">Fast Support</span>
+            </div>
+            <div class="glass-stat">
+              <span class="stat-number">Free</span>
+              <span class="stat-label">Shipping</span>
+            </div>
+            <div class="glass-stat">
+              <span class="stat-number">100%</span>
+              <span class="stat-label">Genuine</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products Section -->
+  <main class="main-content" id="products-section">
+    <div class="section-header">
+      <div class="section-title-wrap">
+        <h2 class="section-title">Our Featured Products</h2>
+        <div class="section-line"></div>
+      </div>
+      <p class="section-desc">Handpicked designs that balance aesthetics, comfort, and uncompromising luxury.</p>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid" id="product-list">
+      <!-- Product 1: Shoes -->
+      <article class="product-card" data-id="1">
+        <div class="card-image-wrap">
+          <div class="card-tag">Featured</div>
+          <img src="images/shoes.png" alt="Premium Sports Shoes" class="product-image">
+          <div class="card-actions-overlay">
+            <button class="overlay-btn view-details-btn" data-id="1" aria-label="View Details">
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-category">Footwear</div>
+          <h3 class="product-name">Premium Sports Shoes</h3>
+          <div class="rating-wrap">
+            <div class="stars">
+              <i data-lucide="star" class="star-filled"></i>
+              <i data-lucide="star" class="star-filled"></i>
+              <i data-lucide="star" class="star-filled"></i>
+              <i data-lucide="star" class="star-filled"></i>
+              <i data-lucide="star" class="star-filled"></i>
+            </div>
+            <span class="rating-val">(4.9)</span>
+          </div>
+          <div class="card-footer">
+            <div class="product-price">₹999</div>
+            <button class="btn btn-add-cart add-to-cart-btn" data-id="1">
+              <i data-lucide="plus"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 2: Watch -->
+      <article class="product-card" data-id="2">
+        <div class="card-image-wrap">
+          <div class="card-tag highlight">Trending</div>
+          <img src="images/watch.png" alt="Premium Smart Watch" class="product-image">
+          <div class="card-actions-overlay">
+            <button class="overlay-btn view-details-btn" data-id="2" aria-label="View Details">
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-category">Accessories</div>
+          <h3 class="product-name">Luxury Smart Watch</h3>
+          <div class="rating-wrap">
+            <div class="stars">
+              <i data-lucide="star" class="star-filled"></i>
+              <i data-lucide="star" class="star-filled"></i>
+              <i data-lucide="star" class="star-filled"></i>
+              <i data-lucide="star" class="star-filled"></i>
+              <i data-lucide="star-half" class="star-filled"></i>
+            </div>
+            <span class="rating-val">(4.8)</span>
+          </div>
+          <div class="card-footer">
+            <div class="product-price">₹1,499</div>
+            <button class="btn btn-add-cart add-to-cart-btn" data-id="2">
+              <i data-lucide="plus"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- Slide-out Cart Drawer -->
+  <div class="cart-drawer-overlay" id="cart-overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-title-wrap">
+        <i data-lucide="shopping-cart"></i>
+        <h3>Your Shopping Cart</h3>
+      </div>
+      <button class="close-drawer" id="close-cart-btn" aria-label="Close Cart">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <!-- Cart items will be dynamically injected here -->
+    <div class="drawer-body" id="cart-items-container">
+      <!-- Empty state illustration -->
+      <div class="cart-empty-state" id="cart-empty-state">
+        <div class="empty-icon-wrap">
+          <i data-lucide="shopping-bag"></i>
+        </div>
+        <h4>Your cart is empty</h4>
+        <p>Looks like you haven't added any products to your cart yet.</p>
+        <button class="btn btn-primary shop-now-btn" id="cart-shop-now">Shop Now</button>
+      </div>
+      <div class="cart-items-list" id="cart-items-list"></div>
+    </div>
+
+    <div class="drawer-footer" id="cart-summary-panel" style="display: none;">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">₹0</span>
+      </div>
+      <div class="summary-row">
+        <span>Shipping (Standard)</span>
+        <span class="free-text">FREE</span>
+      </div>
+      <div class="summary-row border-top">
+        <span class="total-label">Grand Total</span>
+        <span class="total-price" id="cart-total">₹0</span>
+      </div>
+      <button class="btn btn-primary checkout-btn" id="checkout-btn">
+        <i data-lucide="credit-card"></i> Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Login/Register Modal -->
+  <div class="modal-overlay" id="login-modal-overlay">
+    <div class="modal-container" id="login-modal">
+      <button class="modal-close" id="close-login-btn" aria-label="Close Modal">
+        <i data-lucide="x"></i>
+      </button>
+      
+      <div class="modal-tabs">
+        <button class="modal-tab-btn active" id="tab-login">Login</button>
+        <button class="modal-tab-btn" id="tab-signup">Sign Up</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Login Form -->
+        <form id="login-form" class="modal-form active">
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <div class="input-wrap">
+              <i data-lucide="mail" class="input-icon"></i>
+              <input type="email" id="login-email" placeholder="name@example.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <div class="input-wrap">
+              <i data-lucide="lock" class="input-icon"></i>
+              <input type="password" id="login-password" placeholder="••••••••" required>
+            </div>
+          </div>
+          <div class="form-checkbox">
+            <input type="checkbox" id="remember-me">
+            <label for="remember-me">Remember me</label>
+          </div>
+          <button type="submit" class="btn btn-primary w-full submit-btn">
+            Sign In <i data-lucide="log-in"></i>
+          </button>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="signup-form" class="modal-form">
+          <div class="form-group">
+            <label for="signup-name">Full Name</label>
+            <div class="input-wrap">
+              <i data-lucide="user" class="input-icon"></i>
+              <input type="text" id="signup-name" placeholder="John Doe" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="signup-email">Email Address</label>
+            <div class="input-wrap">
+              <i data-lucide="mail" class="input-icon"></i>
+              <input type="email" id="signup-email" placeholder="name@example.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <div class="input-wrap">
+              <i data-lucide="lock" class="input-icon"></i>
+              <input type="password" id="signup-password" placeholder="••••••••" required>
+            </div>
+          </div>
+          <div class="form-checkbox">
+            <input type="checkbox" id="agree-terms" required>
+            <label for="agree-terms">I agree to the Terms & Conditions</label>
+          </div>
+          <button type="submit" class="btn btn-primary w-full submit-btn">
+            Create Account <i data-lucide="user-plus"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Details Modal -->
+  <div class="modal-overlay" id="product-modal-overlay">
+    <div class="modal-container product-detail-modal" id="product-detail-modal">
+      <button class="modal-close" id="close-product-modal-btn" aria-label="Close Modal">
+        <i data-lucide="x"></i>
+      </button>
+      <div class="product-modal-grid">
+        <div class="product-modal-image-wrap">
+          <img src="" id="modal-product-img" alt="Product Image" class="modal-product-image">
+        </div>
+        <div class="product-modal-info">
+          <span class="product-badge" id="modal-product-tag">Featured</span>
+          <h2 id="modal-product-name" class="modal-product-title">Product Name</h2>
+          <div class="rating-wrap">
+            <div class="stars" id="modal-product-stars">
+              <!-- Dynamically populated stars -->
+            </div>
+            <span class="rating-val" id="modal-product-rating-val">(4.9)</span>
+          </div>
+          <div class="modal-product-price" id="modal-product-price">₹0</div>
+          <p class="modal-product-desc" id="modal-product-desc">Detailed product description goes here.</p>
+          
+          <div class="spec-grid">
+            <div class="spec-item">
+              <span class="spec-label">Warranty</span>
+              <span class="spec-value">1 Year International</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Delivery</span>
+              <span class="spec-value">Free (3-5 business days)</span>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button class="btn btn-primary w-full" id="modal-add-to-cart-btn">
+              <i data-lucide="shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <span class="logo-icon"><i data-lucide="shopping-bag"></i></span>
+          <span class="logo-text">ShopEasy</span>
+        </a>
+        <p class="footer-about">We deliver products that seamlessly fuse high modern styling, high utility, and premium engineering for our global customers.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+          <a href="#" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-nav">
+        <h4>Explore</h4>
+        <a href="#">New Arrivals</a>
+        <a href="#products-section">Sneakers</a>
+        <a href="#products-section">Smartwatches</a>
+        <a href="#">Accessories</a>
+      </div>
+
+      <div class="footer-nav">
+        <h4>Support</h4>
+        <a href="#">FAQ</a>
+        <a href="#">Shipping Details</a>
+        <a href="#">Returns & Refunds</a>
+        <a href="#">Contact Us</a>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>Stay Updated</h4>
+        <p>Subscribe to receive product drops, exclusive sales, and updates.</p>
+        <form class="newsletter-form" id="newsletter-form">
+          <input type="email" placeholder="Your email address" required aria-label="Email address for newsletter">
+          <button type="submit" aria-label="Subscribe"><i data-lucide="send"></i></button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 ShopEasy E-Commerce. Built with Premium Design Aesthetics.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
